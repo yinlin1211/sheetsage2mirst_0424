@@ -1,0 +1,52 @@
+# CFT v7 config for sheetsage_mir_dataset
+# Generate splits with:
+#   python prepare_sheetsage_splits.py
+# Precompute CQT with:
+#   python precompute_cqt_sheetsage.py --ids-file /mnt/ssd/lian/给claudecode/v10_hooktheory/sheetsage_splits_v1/train.txt
+
+data:
+  audio_dir: '/mnt/ssd/lian/给claudecode/v10_hooktheory/sheetsage_mir_dataset/mir_6268_vocal'
+  label_path: '/mnt/ssd/lian/给claudecode/v10_hooktheory/sheetsage_mir_dataset/melody_data.json'
+  splits_dir: '/mnt/ssd/lian/给claudecode/v10_hooktheory/sheetsage_splits_v1'
+  cqt_cache_dir: '/mnt/ssd/lian/给claudecode/v10_hooktheory/sheetsage_cqt_50ms/npy'
+  sample_rate: 16000
+  segment_frames: 256
+  max_samples_per_epoch: 4000
+
+audio:
+  hop_length: 800
+  cqt_bins: 288
+  bins_per_octave: 48
+  n_octaves: 6
+  fmin: 48.9994
+
+model:
+  h_dim: 128
+  conv_channels: 32
+  num_cycles: 2
+  num_transformer_layers: 1
+  nhead_fh: 8
+  nhead_ht: 8
+  nhead_tf: 6
+  dim_feedforward: 512
+  dropout: 0.1
+  num_pitches: 48
+  midi_min: 36
+  cqt_mean: -65.0
+  cqt_std: 18.0
+
+training:
+  batch_size: 16
+  num_workers: 4
+  learning_rate: 0.0003
+  epochs: 1300
+  run_dir: './run'
+  save_every: 50
+  grad_clip: 1.0
+  warmup_epochs: 0
+
+loss:
+  onset_weight: 1.0
+  offset_weight: 1.0
+  frame_weight: 1.0
+  onset_pos_weight: 5.0
