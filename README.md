@@ -52,6 +52,9 @@
 | 生成的 MIDI | **~90%** | ~10% |
 | 转换后的 labels.json | **88.3%** | 10.5% |
 | MIR-ST500 (真人演唱) | **34.5%** | 65.5% |
+| POP909 `MELODY` 轨 | **21.3%** | 69.4% |
+
+> 注：POP909 另有 9.2% 的相邻音符为 overlap (`gap < 0`)；它不像 Hooktheory 那样被 zero-gap legato 主导，但仍然是符号级 MIDI 边界，不能等同于 MIR-ST500 的真人演唱强标注。
 
 **原因**：Hooktheory 标注的是**乐谱**。乐谱上 legato 连音的音符就是 offset_i = onset_{i+1}，首尾完全相连。转成 MIDI 后、转成训练标签后，这个特性原样保留——**没有任何转换步骤引入或消除 legato**。
 
